@@ -15,6 +15,11 @@ export default buildConfig({
       },
       fields: [
         {
+          name: 'slowUI',
+          type: 'ui',
+          admin: { components: { Field: '/SlowField#SlowField' } },
+        },
+        {
           name: 'title',
           type: 'text',
           required: true,

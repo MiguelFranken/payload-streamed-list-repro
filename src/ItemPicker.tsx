@@ -1,14 +1,16 @@
 'use client'
 
-import { useListDrawer } from '@payloadcms/ui'
+import { useDocumentDrawer, useListDrawer } from '@payloadcms/ui'
 
-/** Opens the same Payload list drawer that relationship and upload inputs use. */
 export function ItemPicker() {
   const [Drawer, Toggle] = useListDrawer({ collectionSlugs: ['items'] })
+  const [EditDrawer, EditToggle] = useDocumentDrawer({ collectionSlug: 'items', id: 1 })
   return (
     <>
       <Toggle>Browse items</Toggle>
       <Drawer allowCreate={false} />
+      <EditToggle>Edit existing item</EditToggle>
+      <EditDrawer />
     </>
   )
 }
